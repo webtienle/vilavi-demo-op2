@@ -1,0 +1,13 @@
+{
+  "name": "vilavi-website-op2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Website B2B Vilavi, phong cách bento",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
