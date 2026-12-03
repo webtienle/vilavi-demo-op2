@@ -130,6 +130,25 @@
 .bento .warn,.bento .result{border-radius:16px}
 .bento .foot{border-radius:clamp(28px,6vw,72px) clamp(28px,6vw,72px) 0 0}
 
+/* Khối đang chờ trượt vào từ bên phải không được làm rộng trang trên điện thoại */
+.bento main{overflow-x:clip}
+
+/* Chữ chạy trong góc khuyết của ảnh trang chủ */
+.bento .notch.hand{--cw:54%}
+.bento .runner{position:absolute;left:0;top:0;width:calc(var(--cw) - 12px);height:calc(var(--ch) - 12px);display:flex;align-items:center;overflow:hidden;overflow:clip;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.bento .runner-track{display:flex;width:max-content;animation:run var(--time) linear infinite}
+.bento .runner ul{display:flex;list-style:none}
+.bento .runner li{display:flex;align-items:center}
+.bento .runner li::after{content:"";width:11px;height:11px;margin:0 18px;border-radius:50%;background:#050505}
+.bento .runner a{display:block;padding:10px 0;color:var(--navy);font-weight:500;font-size:15px;letter-spacing:.14em;line-height:1.6;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.bento .runner a:hover{color:#0a74c2}
+.bento .runner:hover .runner-track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .bento .runner{overflow-x:auto}
+  .bento .runner ul[aria-hidden]{display:none}
+}
+
 /* ---- Chuyển động ---- */
 /* Mở trang: các khối trang chủ và banner lần lượt xuất hiện */
 @keyframes in-up{from{opacity:0;transform:translateY(46px)}}
@@ -215,6 +234,9 @@
   .bento{--r:20px}
   .bento .bhero h1{font-size:clamp(28px,8.8vw,42px)}
   .bento .notch{--ch:52px;--cw:34%}
+  .bento .notch.hand{--cw:60%;--ch:56px}
+  .bento .runner a{padding:7px 0;font-size:12.5px}
+  .bento .runner li::after{width:8px;height:8px;margin:0 12px}
   .bento .tile{min-height:122px;padding:16px}
   .bento .route ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .bento .route button{min-height:96px;padding:14px}

@@ -1,8 +1,14 @@
 // Phong cách bento (theo demo Webflow): khối ảnh bo góc có khuyết, nền xám sáng, xanh Vilavi.
+const running = require('./running');
+
 module.exports = {
   dir: 'bento', label: 'bento', css: 'bento',
   fonts: 'https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..500&display=swap',
-  home(h, { D, A, positioning, esc }) {
+  home(h, { D, A, positioning, esc, href: productUrl }) {
+    const items = running(D.products, productUrl);
+    // Hai bản nối tiếp nhau để chữ chạy vòng liên tục.
+    const strip = hidden => `<ul${hidden ? ' aria-hidden="true"' : ''}>${items.map(([t, u]) => `<li><a href="${u}" tabindex="-1">${esc(t)}</a></li>`).join('')}</ul>`;
+    const marquee = `<div class="runner" aria-label="Danh mục sản phẩm"><div class="runner-track" style="--time:${items.length * 3.2}s">${strip(false)}${strip(true)}</div></div>`;
     const btu = D.brands.find(b => b.id === 'biotechusa');
     const luna = D.brands.find(b => b.id === 'lunavita');
     const go = (href, text) => `<a class="pill" href="${href}"><span>${text}</span><i aria-hidden="true"></i></a>`;
@@ -21,7 +27,7 @@ module.exports = {
       </div>
     </div>
     <div class="bhero-media">
-      <div class="notch tl hand"><img src="${A}/demo/hand.jpg" alt="Bàn tay lấy hũ LunaVita Vitamin D3 và K2 ra khỏi túi" width="1952" height="1650"><span class="cut"></span></div>
+      <div class="notch tl hand"><img src="${A}/demo/hand.jpg" alt="Bàn tay lấy hũ LunaVita Vitamin D3 và K2 ra khỏi túi" width="1952" height="1650"><span class="cut"></span>${marquee}</div>
       <a class="badge" href="san-pham.html" aria-label="Xem sản phẩm">
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs><text><textPath href="#ring" textLength="268">XEM SẢN PHẨM • XEM SẢN PHẨM •</textPath></text></svg>
         <i class="arrow" aria-hidden="true"></i>
