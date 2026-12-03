@@ -68,6 +68,7 @@
 .bento .feature-copy h3{font-size:clamp(32px,4.4vw,56px);letter-spacing:-.02em}
 .bento .feature-copy p{margin-top:16px;max-width:440px;color:#33415f;font-size:16.5px}
 .bento .feature-copy .wordmark{height:clamp(40px,4.4vw,58px);width:auto}
+.bento .feature-copy .wordmark.btu{height:clamp(30px,3.3vw,46px);max-width:100%;margin:0}
 .bento .feature-copy .rhythm{font-style:italic;font-size:clamp(24px,2.8vw,36px);line-height:1.3;color:var(--navy);max-width:420px}
 
 .bento .sec.deep{background:var(--navy);color:#fff;border-radius:clamp(28px,6vw,72px) clamp(28px,6vw,72px) 0 0}

@@ -53,7 +53,7 @@ const brandArt = id => {
 
 const brandPanels = () => `<div class="brands">${D.brands.map(b => `
   <a class="brandpanel ${b.id}" href="san-pham.html?hang=${b.id}">
-    <div class="brandtext">${b.id === 'lunavita' ? `<img class="wordmark" src="${A}/brand/lunavita-white.png" alt="LunaVita">` : `<h3 class="wordtext">${b.name}</h3>`}
+    <div class="brandtext">${b.id === 'lunavita' ? `<img class="wordmark" src="${A}/brand/lunavita-white.png" alt="LunaVita">` : b.id === 'biotechusa' ? `<img class="wordmark btu" src="${A}/brand/biotechusa-white.png" alt="BioTechUSA">` : `<h3 class="wordtext">${b.name}</h3>`}
     <p>${b.text}</p><span class="link">Xem sản phẩm ${b.name}</span></div>
     ${brandArt(b.id)}
   </a>`).join('')}</div>`;
@@ -100,7 +100,7 @@ function chiTiet(p) {
   const data = p.variants.map(x => ({ flavor: x.flavor, size: x.size, img: x.img ? `${A}/products/${x.img}.png` : '', color: x.color, facts: x.facts, warn: x.warn || '', generic: x.img === 'hydro-generic-454' }));
   return section(`${back}<div class="pdp" data-pdp='${JSON.stringify(data).replace(/'/g, '&#39;')}'>
     <div class="pdp-media" style="--accent:${first.color}"><img class="cut" data-img src="${first.img ? `${A}/products/${first.img}.png` : ''}" alt="${esc(p.name)}"${first.img ? '' : ' hidden'} width="600" height="600"><span class="noimg" data-noimg${first.img ? ' hidden' : ''}>${esc(p.name)}<small>Ảnh đang chờ hãng gửi</small></span><p class="hint" data-hint hidden>Ảnh chung của dòng, chưa ghi vị trên bao bì.</p></div>
-    <div class="pdp-info"><span class="brandname">BioTechUSA</span><h1>${esc(p.name)}</h1><p class="lead">${esc(p.short)}</p>
+    <div class="pdp-info"><img class="pdp-logo btu" src="${A}/brand/biotechusa.png" alt="BioTechUSA"><h1>${esc(p.name)}</h1><p class="lead">${esc(p.short)}</p>
       <h2>Chọn vị và quy cách</h2>
       <div class="variants">${p.variants.map((x, i) => `<button type="button" data-v="${i}" aria-pressed="${!i}" style="--dot:${x.color}"><b>${esc(x.flavor)}</b><small>${x.size}</small></button>`).join('')}</div>
       <div data-facts-wrap${first.facts.length ? '' : ' hidden'}><h2>${esc(p.serving)}</h2><dl class="facts" data-facts>${first.facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${esc(val)}</dd></div>`).join('')}</dl></div>

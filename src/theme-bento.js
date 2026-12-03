@@ -41,7 +41,7 @@ module.exports = {
   <div class="feature-row">
     <div class="notch tl dark"><img src="${A}/demo/athlete.jpg" alt="Vận động viên uống nước từ bình lắc sau buổi tập" loading="lazy" width="920" height="845"><span class="cut"></span></div>
     <div class="feature-copy">
-      <h3>${esc(btu.name)}</h3>
+      <h3><img class="wordmark btu" src="${A}/brand/biotechusa.png" alt="${esc(btu.name)}"></h3>
       <p>${btu.text}</p>
       ${go('san-pham.html?hang=biotechusa#danh-muc', `Xem sản phẩm ${esc(btu.name)}`)}
     </div>

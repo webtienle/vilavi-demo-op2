@@ -85,6 +85,9 @@ p{text-wrap:pretty}
 .brandtext p{margin:14px 0 18px;max-width:420px;opacity:.9}
 .brandpanel .wordtext{font-size:40px;letter-spacing:-.02em;color:#fff}
 .wordmark{height:44px;width:auto}
+/* Logo BioTechUSA dài và đặc hơn nên thấp hơn để cân với LunaVita */
+.wordmark.btu{height:34px;margin:5px 0;object-fit:contain;object-position:left}
+.pdp-logo.btu{height:26px}
 .link{font:700 15px var(--display);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .biotechusa.brandpanel{background:radial-gradient(120% 90% at 70% 100%,#3a4a63 0,#121821 62%)}
 .lunavita.brandpanel{background:linear-gradient(160deg,#6d63ab 0,#b57bbb 55%,#f2a3b0 100%)}
