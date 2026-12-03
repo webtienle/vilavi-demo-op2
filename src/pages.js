@@ -60,8 +60,10 @@ const brandPanels = () => `<div class="brands">${D.brands.map(b => `
 
 const video = () => `
 <figure class="film">
-  <video autoplay muted loop playsinline preload="metadata" poster="${A}/video/poster.jpg" aria-label="Clip giới thiệu Vilavi, BioTechUSA và LunaVita"><source src="${A}/video/banner.mp4" type="video/mp4"></video>
-  <button type="button" class="film-toggle" data-video>Tạm dừng</button>
+  <div class="film-frame">
+    <video autoplay muted loop playsinline preload="metadata" poster="${A}/video/poster.jpg" aria-label="Clip giới thiệu Vilavi, BioTechUSA và LunaVita"><source src="${A}/video/banner.mp4" type="video/mp4"></video>
+    <button type="button" class="film-toggle" data-video data-state="playing" aria-label="Tạm dừng clip" title="Tạm dừng clip"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="i-play" d="M8 5.2v13.6L19 12z"/></svg></button>
+  </div>
   <figcaption>Clip bản nháp, chữ trong clip sẽ được thay.</figcaption>
 </figure>`;
 

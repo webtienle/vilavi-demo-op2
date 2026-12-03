@@ -13,7 +13,11 @@ $$('#menu a').forEach(a => a.addEventListener('click', () => { document.body.cla
 // Clip banner
 const video = $('.film video'), toggle = $('[data-video]');
 if (video) {
-  const label = () => { toggle.textContent = video.paused ? 'Phát' : 'Tạm dừng'; };
+  const label = () => {
+    const text = video.paused ? 'Phát clip' : 'Tạm dừng clip';
+    toggle.dataset.state = video.paused ? 'paused' : 'playing';
+    toggle.setAttribute('aria-label', text); toggle.title = text;
+  };
   video.addEventListener('play', label); video.addEventListener('pause', label);
   toggle.addEventListener('click', () => video.paused ? video.play() : video.pause());
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }

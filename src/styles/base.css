@@ -98,7 +98,17 @@ p{text-wrap:pretty}
 
 .film{position:relative}
 .film video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#12468f}
-.film-toggle{position:absolute;right:14px;top:14px;min-height:38px;padding:6px 16px;border:0;background:rgba(7,23,54,.78);color:#fff;cursor:pointer;font-size:13px;font-weight:700}
+.film-frame{position:relative}
+/* Nút tạm dừng / phát: góc dưới phải, mờ cho đến khi rê chuột vào clip */
+.film-toggle{position:absolute;right:14px;bottom:14px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:rgba(7,23,54,.78);color:#fff;cursor:pointer;opacity:.35;transition:opacity .25s,background-color .2s,color .2s}
+.film-toggle::after{content:"";position:absolute;inset:-4px}
+.film-toggle svg{width:20px;height:20px;fill:currentColor}
+.film-toggle[data-state="playing"] .i-play,.film-toggle[data-state="paused"] .i-pause{display:none}
+.film-frame:hover .film-toggle,.film-toggle:focus-visible,.film-toggle[data-state="paused"]{opacity:1}
+.film-toggle:hover{background:#1aadff;color:#071736}
+/* Màn hình cảm ứng không rê chuột được nên để rõ hơn */
+@media(hover:none){.film-toggle{opacity:.75}}
+@media(max-width:560px){.film-toggle{right:8px;bottom:8px;width:36px;height:36px}.film-toggle svg{width:17px;height:17px}}
 .film figcaption{font-size:12.5px;opacity:.7;margin-top:8px}
 
 .pdp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
